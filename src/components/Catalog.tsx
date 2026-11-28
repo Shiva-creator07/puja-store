@@ -92,6 +92,7 @@ export default async function Catalog() {
                 pricePaise={p.pricePaise}
                 mrpPaise={p.mrpPaise}
                 stock={p.stock}
+                imageUrl={p.imageUrl}
                 categoryName={p.category.name}
               />
             ))}
@@ -122,6 +123,7 @@ export default async function Catalog() {
                 pricePaise={p.pricePaise}
                 mrpPaise={p.mrpPaise}
                 stock={p.stock}
+                imageUrl={p.imageUrl}
                 categoryName={p.category.name}
               />
             ))}

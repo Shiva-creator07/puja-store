@@ -36,6 +36,7 @@ async function CategoryContent({ params }: { params: Params }) {
             pricePaise={p.pricePaise}
             mrpPaise={p.mrpPaise}
             stock={p.stock}
+            imageUrl={p.imageUrl}
           />
         ))}
       </div>

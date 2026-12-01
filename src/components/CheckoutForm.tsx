@@ -173,7 +173,7 @@ export default function CheckoutForm() {
 
         <div className="mt-4 flex justify-between border-t border-amber-200 pt-4">
           <span className="font-semibold text-stone-900">Total</span>
-          <span className="text-xl font-bold-orange-700">
+          <span className="text-xl font-bold text-orange-700">
             {formatPrice(total)}
           </span>
         </div>

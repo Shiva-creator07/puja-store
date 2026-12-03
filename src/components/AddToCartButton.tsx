@@ -10,6 +10,7 @@ type Props = {
   name: string;
   pricePaise: number;
   stock: number;
+  imageUrl?: string | null;
 };
 
 export default function AddToCartButton(props: Props) {

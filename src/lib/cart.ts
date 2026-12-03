@@ -9,6 +9,7 @@ export type CartItem = {
   pricePaise: number;
   stock: number;
   qty: number;
+  imageUrl?: string | null;
 };
 
 const KEY = "tps-cart-v1";
@@ -29,7 +30,10 @@ function isItem(x: unknown): x is CartItem {
     typeof o.pricePaise === "number" &&
     typeof o.stock === "number" &&
     typeof o.qty === "number" &&
-    o.qty > 0
+    o.qty > 0 &&
+    (o.imageUrl === undefined ||
+      o.imageUrl === null ||
+      typeof o.imageUrl === "string")
   );
 }
 

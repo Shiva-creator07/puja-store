@@ -9,6 +9,7 @@ import {
   MAX_QTY_PER_ITEM,
 } from "@/lib/cart";
 import { formatPrice } from "@/lib/format";
+import { cldUrl } from "@/lib/images";
 import { shippingFor } from "@/lib/shipping";
 import { SITE } from "@/lib/site";
 
@@ -46,14 +47,27 @@ export default function CartView() {
       <ul className="divide-y divide-amber-200 rounded-xl border border-amber-200 bg-white">
         {items.map((i) => {
           const max = Math.min(i.stock, MAX_QTY_PER_ITEM);
+          const photo = cldUrl(i.imageUrl, 200, 200);
           return (
             <li
               key={i.productId}
               className="flex flex-wrap items-center gap-4 p-4"
             >
-              <div className="flex h-16 w-16 items-center justify-center rounded-lg bg-amber-100 text-3xl">
-                🪔
-              </div>
+              <Link
+                href={`/product/${i.slug}`}
+                className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-amber-100 text-3xl"
+              >
+                {photo ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={photo}
+                    alt={i.name}
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  <span aria-hidden="true">🪔</span>
+                )}
+              </Link>
               <div className="min-w-0 flex-1">
                 <Link
                   href={`/product/${i.slug}`}

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCart, clearCart, cartTotalPaise } from "@/lib/cart";
 import { formatPrice } from "@/lib/format";
+import { cldUrl } from "@/lib/images";
 import { INDIAN_STATES } from "@/lib/states";
 import { shippingFor } from "@/lib/shipping";
 import { SITE } from "@/lib/site";
@@ -137,17 +138,32 @@ export default function CheckoutForm() {
 
       <aside className="h-fit rounded-xl border border-amber-200 bg-white p-5">
         <h2 className="text-lg font-semibold text-stone-900">Order summary</h2>
-        <ul className="mt-4 space-y-3 text-sm">
-          {items.map((i) => (
-            <li key={i.productId} className="flex justify-between gap-3">
-              <span className="text-stone-700">
-                {i.name} × {i.qty}
-              </span>
-              <span className="font-medium text-stone-900">
-                {formatPrice(i.pricePaise * i.qty)}
-              </span>
-            </li>
-          ))}
+        <ul className="mt-4 space-y-4 text-sm">
+          {items.map((i) => {
+            const photo = cldUrl(i.imageUrl, 120, 120);
+            return (
+              <li key={i.productId} className="flex items-center gap-3">
+                <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-amber-100 text-xl">
+                  {photo ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={photo}
+                      alt={i.name}
+                      className="h-full w-full object-cover"
+                    />
+                  ) : (
+                    <span aria-hidden="true">🪔</span>
+                  )}
+                </div>
+                <span className="min-w-0 flex-1 text-stone-700">
+                  {i.name} × {i.qty}
+                </span>
+                <span className="font-medium text-stone-900">
+                  {formatPrice(i.pricePaise * i.qty)}
+                </span>
+              </li>
+            );
+          })}
         </ul>
 
         <div className="mt-4 space-y-2 border-t border-amber-200 pt-4 text-sm">

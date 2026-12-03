@@ -107,6 +107,7 @@ async function ProductDetail({ params }: { params: Params }) {
             name={product.name}
             pricePaise={product.pricePaise}
             stock={product.stock}
+            imageUrl={product.imageUrl}
           />
         </div>
       </div>

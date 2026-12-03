@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { formatPrice } from "@/lib/format";
+import { cldUrl } from "@/lib/images";
 import { STATUS_LABEL } from "@/lib/order-status";
 
 export const metadata = {
@@ -16,7 +17,12 @@ async function OrderDetail({ params }: { params: Params }) {
   const { publicId } = await params;
   const order = await prisma.order.findUnique({
     where: { publicId },
-    include: { items: { orderBy: { id: "asc" } } },
+    include: {
+      items: {
+        orderBy: { id: "asc" },
+        include: { product: { select: { imageUrl: true } } },
+      },
+    },
   });
   if (!order) notFound();
 
@@ -41,16 +47,31 @@ async function OrderDetail({ params }: { params: Params }) {
       </p>
 
       <ul className="mt-8 divide-y divide-amber-200 rounded-xl border border-amber-200 bg-white">
-        {order.items.map((i) => (
-          <li key={i.id} className="flex justify-between gap-4 p-4">
-            <span className="text-stone-800">
-              {i.productName} × {i.quantity}
-            </span>
-            <span className="font-semibold text-stone-900">
-              {formatPrice(i.unitPaise * i.quantity)}
-            </span>
-          </li>
-        ))}
+        {order.items.map((i) => {
+          const photo = cldUrl(i.product.imageUrl, 160, 160);
+          return (
+            <li key={i.id} className="flex items-center gap-4 p-4">
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-amber-100 text-2xl">
+                {photo ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={photo}
+                    alt={i.productName}
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  <span aria-hidden="true">🪔</span>
+                )}
+              </div>
+              <span className="min-w-0 flex-1 text-stone-800">
+                {i.productName} × {i.quantity}
+              </span>
+              <span className="font-semibold text-stone-900">
+                {formatPrice(i.unitPaise * i.quantity)}
+              </span>
+            </li>
+          );
+        })}
         <li className="space-y-2 p-4 text-sm">
           <div className="flex justify-between">
             <span className="text-stone-600">Subtotal</span>

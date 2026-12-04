@@ -67,6 +67,10 @@ export default function SiteFooter() {
       <div className="border-t border-amber-200">
         <p className="mx-auto max-w-6xl px-6 py-4 text-center text-sm text-stone-500">
           © {SITE.name} ({SITE.short}). All rights reserved.
+          <span className="mx-2">·</span>
+          <Link href="/admin" className="hover:text-orange-700 hover:underline">
+            Admin
+          </Link>
         </p>
       </div>
     </footer>

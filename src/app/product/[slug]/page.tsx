@@ -6,6 +6,7 @@ import { formatPrice, discountPercent } from "@/lib/format";
 import { cldUrl } from "@/lib/images";
 import ProductCard from "@/components/ProductCard";
 import AddToCartButton from "@/components/AddToCartButton";
+import AdminEditLink from "@/components/AdminEditLink";
 
 type Params = Promise<{ slug: string }>;
 
@@ -44,6 +45,13 @@ async function ProductDetail({ params }: { params: Params }) {
         <span className="mx-2">/</span>
         <span className="text-stone-800">{product.name}</span>
       </nav>
+
+      <Suspense fallback={null}>
+        <AdminEditLink
+          href={`/admin/products/${product.id}`}
+          label="Edit this product"
+        />
+      </Suspense>
 
       <div className="grid gap-10 md:grid-cols-2">
         <div className="relative flex aspect-square items-center justify-center overflow-hidden rounded-2xl border border-amber-200 bg-amber-100 text-8xl">

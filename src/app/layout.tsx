@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import "./globals.css";
+import AdminBar from "@/components/AdminBar";
 import SiteHeader, { SiteHeaderFallback } from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 
@@ -18,6 +19,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="min-h-screen bg-amber-50 text-stone-900 antialiased">
+        <Suspense fallback={null}>
+          <AdminBar />
+        </Suspense>
         <Suspense fallback={<SiteHeaderFallback />}>
           <SiteHeader />
         </Suspense>

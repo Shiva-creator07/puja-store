@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import ProductCard from "@/components/ProductCard";
+import AdminEditLink from "@/components/AdminEditLink";
 
 type Params = Promise<{ slug: string }>;
 
@@ -23,6 +24,14 @@ async function CategoryContent({ params }: { params: Params }) {
         <span className="mx-2">/</span>
         <span className="text-stone-800">{category.name}</span>
       </nav>
+
+      <Suspense fallback={null}>
+        <AdminEditLink
+          href={`/admin/categories/${category.id}`}
+          label="Edit this category"
+        />
+      </Suspense>
+
       <h1 className="text-3xl font-bold text-stone-900">{category.name}</h1>
       {category.description && (
         <p className="mt-2 text-stone-600">{category.description}</p>

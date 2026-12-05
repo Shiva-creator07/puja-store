@@ -15,6 +15,11 @@ enum OrderStatus {
   CANCELLED
 }
 
+enum PaymentMethod {
+  COD
+  UPI
+}
+
 model Category {
   id          Int       @id @default(autoincrement())
   name        String
@@ -56,6 +61,7 @@ model Order {
   state             String
   pincode           String
   status            OrderStatus @default(PENDING)
+  paymentMethod     PaymentMethod @default(COD)
   totalPaise        Int
   shippingPaise     Int         @default(0)
   stockReserved     Boolean     @default(false)

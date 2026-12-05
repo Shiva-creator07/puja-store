@@ -16,4 +16,8 @@ export const SITE = {
   // Orders with a subtotal at or above this get free delivery (49900 = Rs 499).
   // Use 0 if you want to charge everyone.
   freeShippingOverPaise: 49900,
+
+  // Where customers send UPI payments. Replace with your real UPI ID before launch.
+  upiId: "yourshop@upi",
+  upiPayeeName: "The Puja Store",
 };

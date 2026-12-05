@@ -3,6 +3,7 @@
 import { prisma } from "@/lib/prisma";
 import { INDIAN_STATES } from "@/lib/states";
 import { shippingFor } from "@/lib/shipping";
+import { isPaymentMethod } from "@/lib/payment";
 
 export type PlaceOrderResult =
   | { ok: true; publicId: string }
@@ -43,6 +44,8 @@ export async function placeOrder(input: unknown): Promise<PlaceOrderResult> {
   else if (phone.length === 11 && phone.startsWith("0")) phone = phone.slice(1);
 
   const pincode = typeof o.pincode === "string" ? o.pincode.trim() : "";
+  const paymentRaw =
+    typeof o.paymentMethod === "string" ? o.paymentMethod : "";
 
   if (!customerName) return err("Please enter your full name.");
   if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -59,6 +62,10 @@ export async function placeOrder(input: unknown): Promise<PlaceOrderResult> {
   if (!/^[1-9]\d{5}$/.test(pincode)) {
     return err("Please enter a valid 6-digit pincode.");
   }
+  if (!isPaymentMethod(paymentRaw)) {
+    return err("Please choose a payment method.");
+  }
+  const paymentMethod = paymentRaw;
 
   const rawItems = Array.isArray(o.items) ? o.items : [];
   if (rawItems.length === 0 || rawItems.length > 50) {
@@ -145,6 +152,7 @@ export async function placeOrder(input: unknown): Promise<PlaceOrderResult> {
           city,
           state,
           pincode,
+          paymentMethod,
           shippingPaise,
           totalPaise,
           stockReserved: true,

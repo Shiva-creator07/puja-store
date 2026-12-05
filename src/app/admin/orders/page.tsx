@@ -1,10 +1,11 @@
-import AdminShell from "@/components/AdminShell";
+import { Suspense } from "react";
+import Link from "next/link";
+import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/admin-auth";
 import { formatPrice } from "@/lib/format";
-import { STATUS_BADGE, STATUS_LABEL } from "@/lib/order-status";
-import { prisma } from "@/lib/prisma";
-import Link from "next/link";
-import { Suspense } from "react";
+import { STATUS_BADGE } from "@/lib/order-status";
+import { displayStatus, PAYMENT_LABEL } from "@/lib/payment";
+import AdminShell from "@/components/AdminShell";
 
 export const metadata = {
   title: "Orders | TPS Admin",
@@ -39,6 +40,7 @@ async function OrderList() {
             <th className="px-4 py-3">City</th>
             <th className="px-4 py-3 text-right">Items</th>
             <th className="px-4 py-3 text-right">Total</th>
+            <th className="px-4 py-3">Payment</th>
             <th className="px-4 py-3">Status</th>
           </tr>
         </thead>
@@ -66,13 +68,16 @@ async function OrderList() {
               <td className="px-4 py-3 text-right font-semibold">
                 {formatPrice(o.totalPaise)}
               </td>
+              <td className="px-4 py-3 text-stone-700">
+                {PAYMENT_LABEL[o.paymentMethod] ?? o.paymentMethod}
+              </td>
               <td className="px-4 py-3">
                 <span
                   className={`rounded-full px-3 py-0.5 text-xs font-medium ${
                     STATUS_BADGE[o.status] ?? "bg-stone-200 text-stone-800"
                   }`}
                 >
-                  {STATUS_LABEL[o.status] ?? o.status}
+                  {displayStatus(o.status, o.paymentMethod)}
                 </span>
               </td>
             </tr>

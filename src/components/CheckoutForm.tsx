@@ -14,6 +14,9 @@ import { placeOrder } from "@/app/checkout/actions";
 const field =
   "mt-1 w-full rounded-lg border border-amber-300 bg-white px-3 py-2 text-stone-900 outline-none focus:border-orange-600";
 
+const optionBox =
+  "flex cursor-pointer items-start gap-3 rounded-lg border border-amber-300 bg-white p-4 has-[:checked]:border-orange-600 has-[:checked]:ring-1 has-[:checked]:ring-orange-600";
+
 export default function CheckoutForm() {
   const items = useCart();
   const router = useRouter();
@@ -58,6 +61,7 @@ export default function CheckoutForm() {
       city: get("city"),
       state: get("state"),
       pincode: get("pincode"),
+      paymentMethod: get("paymentMethod"),
       items: items.map((i) => ({ productId: i.productId, qty: i.qty })),
     };
     setError(null);
@@ -117,6 +121,59 @@ export default function CheckoutForm() {
           </label>
         </div>
 
+        <fieldset className="space-y-3 pt-2">
+          <legend className="text-sm font-medium text-stone-700">
+            Payment method
+          </legend>
+
+          <label className={optionBox}>
+            <input
+              type="radio"
+              name="paymentMethod"
+              value="COD"
+              defaultChecked
+              className="mt-1"
+            />
+            <span>
+              <span className="block font-medium text-stone-900">
+                Cash on delivery
+              </span>
+              <span className="block text-sm text-stone-600">
+                Pay in cash when your order arrives. We will call or WhatsApp
+                you to confirm.
+              </span>
+            </span>
+          </label>
+
+          <label className={optionBox}>
+            <input
+              type="radio"
+              name="paymentMethod"
+              value="UPI"
+              className="mt-1"
+            />
+            <span>
+              <span className="block font-medium text-stone-900">UPI</span>
+              <span className="block text-sm text-stone-600">
+                After you place the order, we show you where to pay. We confirm
+                your order once the payment reaches us.
+              </span>
+            </span>
+          </label>
+
+          <label className="flex items-start gap-3 rounded-lg border border-stone-200 bg-stone-50 p-4 opacity-60">
+            <input type="radio" disabled className="mt-1" />
+            <span>
+              <span className="block font-medium text-stone-700">
+                Card payment
+              </span>
+              <span className="block text-sm text-stone-500">
+                Coming soon.
+              </span>
+            </span>
+          </label>
+        </fieldset>
+
         {error && (
           <p className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
             {error}
@@ -130,10 +187,6 @@ export default function CheckoutForm() {
         >
           {pending ? "Placing order..." : "Place order"}
         </button>
-        <p className="text-xs text-stone-500">
-          Online payment is added in the next step. For now your order is saved
-          as awaiting payment.
-        </p>
       </form>
 
       <aside className="h-fit rounded-xl border border-amber-200 bg-white p-5">

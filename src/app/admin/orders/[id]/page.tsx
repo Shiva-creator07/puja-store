@@ -10,6 +10,7 @@ import {
   STATUS_LABEL,
   STATUS_BADGE,
 } from "@/lib/order-status";
+import { displayStatus, PAYMENT_LABEL } from "@/lib/payment";
 import { updateOrderStatus } from "@/app/admin/actions";
 import AdminShell from "@/components/AdminShell";
 
@@ -44,6 +45,14 @@ async function OrderDetail({ params }: { params: Params }) {
     0,
   );
 
+  let nextStep: string | null = null;
+  if (order.status === "PENDING" && order.paymentMethod === "UPI") {
+    nextStep =
+      "Waiting for the UPI payment. Check your UPI app, and when the money has reached you, set this order to Paid.";
+  } else if (order.status === "PENDING" && order.paymentMethod === "COD") {
+    nextStep = `Cash on delivery. Confirm the order with the customer, send it, then collect ${formatPrice(order.totalPaise)} on delivery and mark it Delivered.`;
+  }
+
   return (
     <div>
       <Link
@@ -60,7 +69,10 @@ async function OrderDetail({ params }: { params: Params }) {
             STATUS_BADGE[order.status] ?? "bg-stone-200 text-stone-800"
           }`}
         >
-          {STATUS_LABEL[order.status] ?? order.status}
+          {displayStatus(order.status, order.paymentMethod)}
+        </span>
+        <span className="rounded-full bg-stone-200 px-3 py-0.5 text-sm font-medium text-stone-800">
+          {PAYMENT_LABEL[order.paymentMethod] ?? order.paymentMethod}
         </span>
       </div>
       <p className="mt-1 text-sm text-stone-500">
@@ -144,7 +156,9 @@ async function OrderDetail({ params }: { params: Params }) {
               >
                 {STATUS_OPTIONS.map((s) => (
                   <option key={s} value={s}>
-                    {STATUS_LABEL[s]}
+                    {s === "PENDING"
+                      ? displayStatus("PENDING", order.paymentMethod)
+                      : STATUS_LABEL[s]}
                   </option>
                 ))}
               </select>
@@ -155,6 +169,11 @@ async function OrderDetail({ params }: { params: Params }) {
                 Update
               </button>
             </form>
+            {nextStep && (
+              <p className="mt-3 rounded-lg bg-amber-100 px-3 py-2 text-xs text-stone-800">
+                {nextStep}
+              </p>
+            )}
             <p className="mt-3 text-xs text-stone-500">
               Stock: {order.stockReserved ? "held for this order" : "not held"}
             </p>

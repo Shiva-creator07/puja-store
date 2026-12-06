@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { INDIAN_STATES } from "@/lib/states";
 import { shippingFor } from "@/lib/shipping";
 import { isPaymentMethod } from "@/lib/payment";
+import { sendOrderEmails } from "@/lib/order-emails";
 
 export type PlaceOrderResult =
   | { ok: true; publicId: string }
@@ -158,9 +159,13 @@ export async function placeOrder(input: unknown): Promise<PlaceOrderResult> {
           stockReserved: true,
           items: { create: lines },
         },
-        select: { publicId: true },
+        select: { id: true, publicId: true },
       });
     });
+
+    // Tell the shop (and, once a sending domain is set up, the customer).
+    // This never throws, so a failed email cannot undo a placed order.
+    await sendOrderEmails(order.id);
 
     return { ok: true, publicId: order.publicId };
   } catch (e) {

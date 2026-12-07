@@ -1,4 +1,4 @@
-import { SITE } from "@/lib/site";
+import { SITE, HAS_PHONE, HAS_EMAIL, HAS_ADDRESS } from "@/lib/site";
 
 export type InfoSection = { heading: string; body: string[] };
 export type InfoPageData = {
@@ -6,6 +6,34 @@ export type InfoPageData = {
   intro: string;
   sections: InfoSection[];
 };
+
+// Only real contact details are shown. Placeholders stay hidden.
+const contactLines: string[] = [];
+if (HAS_PHONE) contactLines.push(`Phone: ${SITE.phone}`);
+if (HAS_EMAIL) contactLines.push(`Email: ${SITE.email}`);
+if (HAS_PHONE) contactLines.push(`Hours: ${SITE.hours}`);
+if (contactLines.length === 0) {
+  contactLines.push(
+    "We are setting up our contact details. After you place an order, we contact you on the mobile number you give at checkout.",
+  );
+}
+
+const contactSections: InfoSection[] = [
+  { heading: "Talk to us", body: contactLines },
+  ...(HAS_ADDRESS
+    ? [{ heading: "Our address", body: [SITE.address] }]
+    : []),
+  {
+    heading: "Order questions",
+    body: [
+      "When you contact us about an order, please include your order number (it looks like TPS-00001) and the mobile number used for the order, so we can help you faster.",
+    ],
+  },
+];
+
+const writeToUs = HAS_EMAIL
+  ? `by writing to ${SITE.email}`
+  : "through the Contact Us page";
 
 export const INFO_PAGES: Record<string, InfoPageData> = {
   about: {
@@ -28,7 +56,7 @@ export const INFO_PAGES: Record<string, InfoPageData> = {
       {
         heading: "Our promise",
         body: [
-          `We pack every order with care and aim to dispatch it within ${SITE.dispatchTime}. If anything is wrong with your order, write to us and we will help you resolve it.`,
+          `We pack every order with care and aim to dispatch it within ${SITE.dispatchTime}. If anything is wrong with your order, contact us and we will help you resolve it.`,
         ],
       },
     ],
@@ -38,23 +66,7 @@ export const INFO_PAGES: Record<string, InfoPageData> = {
     title: "Contact Us",
     intro:
       "We are happy to help with your order or any question about our products.",
-    sections: [
-      {
-        heading: "Talk to us",
-        body: [
-          `Phone: ${SITE.phone}`,
-          `Email: ${SITE.email}`,
-          `Hours: ${SITE.hours}`,
-        ],
-      },
-      { heading: "Our address", body: [SITE.address] },
-      {
-        heading: "Order questions",
-        body: [
-          "When you write to us about an order, please include your order number (it looks like TPS-00001) and the mobile number used for the order, so we can help you faster.",
-        ],
-      },
-    ],
+    sections: contactSections,
   },
 
   "shipping-policy": {
@@ -77,7 +89,13 @@ export const INFO_PAGES: Record<string, InfoPageData> = {
       },
       {
         heading: "Delivery charges",
-        body: ["Delivery charges, if any, are confirmed before dispatch."],
+        body: [
+          SITE.shippingFlatPaise === 0
+            ? "Delivery is free on all orders."
+            : SITE.freeShippingOverPaise > 0
+              ? `A delivery charge of ₹${SITE.shippingFlatPaise / 100} applies to orders below ₹${SITE.freeShippingOverPaise / 100}. Orders of ₹${SITE.freeShippingOverPaise / 100} or more are delivered free.`
+              : `A delivery charge of ₹${SITE.shippingFlatPaise / 100} applies to every order.`,
+        ],
       },
       {
         heading: "Delivery address",
@@ -88,7 +106,9 @@ export const INFO_PAGES: Record<string, InfoPageData> = {
       {
         heading: "Track your order",
         body: [
-          `Write to us at ${SITE.email} with your order number and we will share the latest status.`,
+          HAS_EMAIL
+            ? `Write to us at ${SITE.email} with your order number and we will share the latest status.`
+            : "We keep you updated about your order on the mobile number you gave at checkout.",
         ],
       },
     ],
@@ -158,6 +178,12 @@ export const INFO_PAGES: Record<string, InfoPageData> = {
         ],
       },
       {
+        heading: "Services we use",
+        body: [
+          "We use trusted services to run the shop, including web hosting, a database, an image hosting service for product photos and an email service that sends us a notice when an order is placed. Your order details are shared with these services only as far as needed to run the shop.",
+        ],
+      },
+      {
         heading: "Sharing",
         body: [
           "We share your name, address and phone number with the courier service only as far as needed to deliver your order.",
@@ -166,7 +192,7 @@ export const INFO_PAGES: Record<string, InfoPageData> = {
       {
         heading: "Your choices",
         body: [
-          `You can ask us to correct or delete your information by writing to ${SITE.email}. We may need to keep some order records as required by law.`,
+          `You can ask us to correct or delete your information ${writeToUs}. We may need to keep some order records as required by law.`,
         ],
       },
     ],
@@ -207,7 +233,7 @@ export const INFO_PAGES: Record<string, InfoPageData> = {
       },
       {
         heading: "Contact",
-        body: [`Questions about these terms can be sent to ${SITE.email}.`],
+        body: [`Questions about these terms can be sent ${writeToUs}.`],
       },
     ],
   },

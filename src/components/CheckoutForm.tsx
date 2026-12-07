@@ -8,7 +8,7 @@ import { formatPrice } from "@/lib/format";
 import { cldUrl } from "@/lib/images";
 import { INDIAN_STATES } from "@/lib/states";
 import { shippingFor } from "@/lib/shipping";
-import { SITE } from "@/lib/site";
+import { SITE, UPI_READY } from "@/lib/site";
 import { placeOrder } from "@/app/checkout/actions";
 
 const field =
@@ -145,27 +145,29 @@ export default function CheckoutForm() {
             </span>
           </label>
 
-          <label className={optionBox}>
-            <input
-              type="radio"
-              name="paymentMethod"
-              value="UPI"
-              className="mt-1"
-            />
-            <span>
-              <span className="block font-medium text-stone-900">UPI</span>
-              <span className="block text-sm text-stone-600">
-                After you place the order, we show you where to pay. We confirm
-                your order once the payment reaches us.
+          {UPI_READY && (
+            <label className={optionBox}>
+              <input
+                type="radio"
+                name="paymentMethod"
+                value="UPI"
+                className="mt-1"
+              />
+              <span>
+                <span className="block font-medium text-stone-900">UPI</span>
+                <span className="block text-sm text-stone-600">
+                  After you place the order, we show you where to pay. We
+                  confirm your order once the payment reaches us.
+                </span>
               </span>
-            </span>
-          </label>
+            </label>
+          )}
 
           <label className="flex items-start gap-3 rounded-lg border border-stone-200 bg-stone-50 p-4 opacity-60">
             <input type="radio" disabled className="mt-1" />
             <span>
               <span className="block font-medium text-stone-700">
-                Card payment
+                Card and online payment
               </span>
               <span className="block text-sm text-stone-500">
                 Coming soon.

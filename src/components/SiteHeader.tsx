@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
-import { SITE } from "@/lib/site";
+import { SITE, HAS_PHONE } from "@/lib/site";
 import CartLink from "@/components/CartLink";
 import CategoryMenu from "@/components/CategoryMenu";
 
@@ -54,11 +54,17 @@ function HeaderBar({ categories }: { categories: Category[] }) {
             </button>
           </form>
 
-          <div className="ml-auto hidden text-sm leading-tight lg:block">
-            <p className="text-stone-500">Need help?</p>
-            <p className="font-semibold text-orange-700">{SITE.phone}</p>
-          </div>
-          <div className="hidden text-sm leading-tight lg:block">
+          {HAS_PHONE && (
+            <div className="ml-auto hidden text-sm leading-tight lg:block">
+              <p className="text-stone-500">Need help?</p>
+              <p className="font-semibold text-orange-700">{SITE.phone}</p>
+            </div>
+          )}
+          <div
+            className={`hidden text-sm leading-tight lg:block ${
+              HAS_PHONE ? "" : "ml-auto"
+            }`}
+          >
             <p className="text-stone-500">Delivery</p>
             <p className="font-semibold text-orange-700">{SITE.dispatchNote}</p>
           </div>

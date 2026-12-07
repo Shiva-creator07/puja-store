@@ -21,3 +21,22 @@ export const SITE = {
   upiId: "yourshop@upi",
   upiPayeeName: "The Puja Store",
 };
+
+// While a value above is still the placeholder, it is NOT shown to customers
+// and (for UPI) the payment option stays off. Replace a value with a real one
+// and it appears on the site automatically.
+const PLACEHOLDER = {
+  phone: "+91 00000 00000",
+  email: "hello@example.com",
+  address: "Your shop address, City, State, PIN code",
+  upiId: "yourshop@upi",
+};
+
+export const HAS_PHONE =
+  SITE.phone.trim() !== "" && SITE.phone !== PLACEHOLDER.phone;
+export const HAS_EMAIL =
+  SITE.email.trim() !== "" && SITE.email !== PLACEHOLDER.email;
+export const HAS_ADDRESS =
+  SITE.address.trim() !== "" && SITE.address !== PLACEHOLDER.address;
+export const UPI_READY =
+  SITE.upiId.trim() !== "" && SITE.upiId !== PLACEHOLDER.upiId;

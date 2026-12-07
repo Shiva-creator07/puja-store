@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SITE } from "@/lib/site";
+import { SITE, HAS_PHONE, HAS_EMAIL, HAS_ADDRESS } from "@/lib/site";
 import { INFO_PAGES } from "@/lib/info-pages";
 
 const SHOP_LINKS = [
@@ -56,10 +56,21 @@ export default function SiteFooter() {
         <div>
           <h3 className="font-semibold text-stone-900">Contact</h3>
           <ul className="mt-4 space-y-2 text-sm text-stone-600">
-            <li>{SITE.phone}</li>
-            <li>{SITE.email}</li>
-            <li>{SITE.hours}</li>
-            <li>{SITE.address}</li>
+            {HAS_PHONE && <li>{SITE.phone}</li>}
+            {HAS_EMAIL && <li>{SITE.email}</li>}
+            {HAS_PHONE && <li>{SITE.hours}</li>}
+            {HAS_ADDRESS && <li>{SITE.address}</li>}
+            {!HAS_PHONE && !HAS_EMAIL && !HAS_ADDRESS && (
+              <li>
+                After you place an order, we contact you on the mobile number
+                you give at checkout.
+              </li>
+            )}
+            <li>
+              <Link href="/contact" className={linkClass}>
+                Contact page
+              </Link>
+            </li>
           </ul>
         </div>
       </div>

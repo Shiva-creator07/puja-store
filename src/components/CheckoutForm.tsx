@@ -24,7 +24,7 @@ export default function CheckoutForm() {
   const [pending, startTransition] = useTransition();
 
   if (items === null) {
-    return <p className="mt-8 text-stone-500"></p>;
+    return <p className="mt-8 text-stone-500">Loading...</p>;
   }
 
   if (items.length === 0) {

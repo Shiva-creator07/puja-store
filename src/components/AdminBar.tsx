@@ -2,6 +2,15 @@ import Link from "next/link";
 import { isAdmin } from "@/lib/admin-auth";
 import { logoutAction } from "@/app/admin/actions";
 
+const LINKS = [
+  { href: "/admin", label: "Dashboard" },
+  { href: "/admin/orders", label: "Orders" },
+  { href: "/admin/products", label: "Products" },
+  { href: "/admin/products/new", label: "Add a product" },
+  { href: "/admin/categories", label: "Categories" },
+  { href: "/admin/categories/new", label: "Add a category" },
+];
+
 // Shown at the top of every page, only to a logged-in admin.
 export default async function AdminBar() {
   if (!(await isAdmin())) return null;
@@ -10,18 +19,11 @@ export default async function AdminBar() {
     <div className="bg-stone-900 text-sm text-stone-100">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-5 gap-y-1 px-6 py-2">
         <span className="font-semibold text-amber-300">Admin</span>
-        <Link href="/admin" className="hover:underline">
-          Dashboard
-        </Link>
-        <Link href="/admin/orders" className="hover:underline">
-          Orders
-        </Link>
-        <Link href="/admin/products" className="hover:underline">
-          Products
-        </Link>
-        <Link href="/admin/categories" className="hover:underline">
-          Categories
-        </Link>
+        {LINKS.map((l) => (
+          <Link key={l.href} href={l.href} className="hover:underline">
+            {l.label}
+          </Link>
+        ))}
         <form action={logoutAction} className="ml-auto">
           <button type="submit" className="text-red-300 hover:underline">
             Log out

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -9,6 +10,32 @@ import AddToCartButton from "@/components/AddToCartButton";
 import AdminEditLink from "@/components/AdminEditLink";
 
 type Params = Promise<{ slug: string }>;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Params;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const product = await prisma.product.findUnique({
+    where: { slug },
+    select: { name: true, description: true, imageUrl: true, isActive: true },
+  });
+  if (!product || !product.isActive) return { title: "Product not found" };
+
+  const title = `${product.name} | The Puja Store (TPS)`;
+  const description = (
+    product.description?.replace(/\s+/g, " ").trim() ||
+    `Buy ${product.name} online from The Puja Store (TPS). Puja samagri delivered to your door.`
+  ).slice(0, 160);
+  const photo = cldUrl(product.imageUrl, 900, 900);
+
+  return {
+    title,
+    description,
+    openGraph: { title, description, images: photo ? [photo] : undefined },
+  };
+}
 
 async function ProductDetail({ params }: { params: Params }) {
   const { slug } = await params;

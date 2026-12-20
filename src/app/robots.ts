@@ -9,5 +9,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/admin", "/cart", "/checkout", "/order/"],
       },
     ],
+    sitemap: `${(process.env.SITE_URL ?? "http://localhost:3000").replace(/\/+$/, "")}/sitemap.xml`,
   };
 }

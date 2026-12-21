@@ -3,7 +3,7 @@ import { prisma } from "@/lib/prisma";
 import ProductCard from "@/components/ProductCard";
 
 const LOOK: Record<string, { icon: string; bg: string }> = {
-  "puja-kits": { icon: "🎁", bg: "from-orange-200 to-amber-100" },
+  "puja-kits": { icon: "", bg: "from-orange-200 to-amber-100" },
   "daily-puja-items": { icon: "🕉️", bg: "from-amber-200 to-yellow-100" },
   "oil-and-wicks": { icon: "🪔", bg: "from-yellow-200 to-orange-100" },
   "puja-accessories": { icon: "🔔", bg: "from-rose-200 to-orange-100" },
